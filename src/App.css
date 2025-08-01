@@ -1,0 +1,616 @@
+
+/* src/App.css */
+/* Default background color for logged-in views */
+body {
+  background-color: #f0f2f5;
+}
+
+/* Class to apply the background image only to the login screen */
+body.login-background {
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.90) 100%), url('/public/bclogin.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* For Safari */
+}
+
+
+/* Default card style with a frosted glass effect for pages with the background image */
+.loginCard {
+  border: none;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #0d1a3a 65%, #1e3c72 100%);
+  color: #fff;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+/* Custom outline and hover for login button (orange) */
+.btn-outline-orange {
+  color: #dd5618;
+  border: 2px solid #dd5618;
+  background: transparent;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-outline-orange:hover, .btn-outline-orange:focus {
+  background: #dd5618;
+  color: #fff;
+  border-color: #dd5618;
+}
+
+
+.btn {
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+}
+
+
+.form-control.rounded-pill {
+  border-radius: 50rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.form-control.rounded-3 {
+  border-radius: 0.75rem;
+}
+
+.table thead th {
+  border-bottom: none;
+}
+
+/* --- Main Layout & Sidebar --- */
+#app-wrapper {
+  padding-top: 56px;
+}
+
+/* --- CUSTOM NAVBAR STYLE --- */
+.navbar-custom-gradient {
+  background: linear-gradient(90deg, #0d6efd, #3c82f8); /* Blue gradient */
+}
+
+.admin-layout {
+  display: flex;
+}
+
+/* Override card styles for a solid look inside the admin dashboard */
+.admin-layout .card, .student-layout .card {
+  background-color: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(0,0,0,.125);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+}
+
+
+.sidebar {
+  width: 260px;
+  height: calc(100vh - 56px);
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  left: 0;
+  background-color: #ffffff;
+  color: #343a40;
+  border-right: 1px solid #dee2e6;
+  display: flex;
+  z-index: 1051;
+  overflow-y:auto;
+  flex-direction: column;
+}
+
+/* Container for the school year dropdown */
+/* Container for the school year dropdown */
+.sidebar-sy-selector {
+  padding: 0 15px 10px 15px;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.05); /* Lighter bottom border */
+  margin-top:1;
+  margin-bottom: 5px;
+}
+
+/* Styling for the dropdown element to match the new image */
+.sy-dropdown {
+  width: 100%;
+  background-color: #f8f9fa; /* Lighter off-white background */
+  border: 1px solid #dee2e6;  /* Softer border color */
+  color: #212529;             /* Darker text color for better contrast */
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 13px;
+  -webkit-appearance: none; /* Removes default browser styling */
+  -moz-appearance: none;
+  appearance: none;
+  /* Adds custom dropdown arrow */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+.sidebar .sidebar-header {
+  /* background-color: #e7f1ff; */ /* Removed light blue background */
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding: 1rem 1rem 1rem 1rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Container for the profile picture and edit button */
+.sidebar-profile-container {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+/* The default icon if no picture is uploaded */
+.sidebar-profile-container .fa-user-circle {
+  font-size: 80px;
+  color: #6c757d;
+  cursor: pointer;
+}
+
+/* The uploaded profile picture */
+.sidebar .sidebar-profile-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #dee2e6;
+  cursor: pointer;
+}
+
+/* The camera icon overlay button */
+.profile-pic-edit-button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(44, 48, 52, 0.75);
+  color: #f8f9fa;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f8f9fa;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.profile-pic-edit-button:hover {
+  background-color: #0d6efd;
+}
+
+
+.sidebar .nav-link {
+  color: #495057;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #e9ecef;
+  color: #0d6efd;
+}
+
+.sidebar .nav-link.active {
+  background-color: #0d6efd;
+  color: #fff;
+  font-weight: bold;
+}
+
+.sidebar .nav-link .fas {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar .sub-item {
+  padding-left: 2.5rem;
+  font-size: 0.9rem;
+}
+.sidebar .sub-item.active {
+    background-color: transparent;
+    color: #0d6efd;
+    font-weight: 500;
+}
+
+.main-content {
+  margin-left: 260px;
+  padding: 2rem;
+  width: calc(100% - 260px);
+  min-height: calc(100vh - 56px);
+}
+
+.transition-transform {
+    transition: transform 0.3s ease;
+}
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+/* Student Form Specific Styles */
+.file-upload-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  cursor: pointer;
+  width: 100%;
+}
+
+.file-upload-button {
+  display: flex;
+  align-items: center;
+  border: 2px dashed #ccc;
+  color: #555;
+  background-color: #f9f9f9;
+  padding: 0.75rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.file-upload-button:hover {
+  border-color: #007bff;
+  color: #007bff;
+}
+.file-upload-button i { margin-right: 10px; }
+.file-upload-wrapper input[type=file] {
+  font-size: 100px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+}
+
+.file-name-display {
+  margin-top: 10px;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+/* --- Modal Styles --- */
+.image-view-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.close-modal-button {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Profile Picture Modal */
+.enlarged-profile-pic {
+    width: 400px;
+    height: 400px;
+    max-width: 80vw;
+    max-height: 80vh;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+}
+
+/* Document Viewer Modal */
+.document-modal-content {
+    background: white;
+    width: 90%;
+    height: 90%;
+    max-width: 1200px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.document-modal-content iframe {
+    border: none;
+    width: 100%;
+    height: 100%;
+}
+
+.enlarged-document-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.small-badge {
+  font-size: 0.75rem;
+  padding: 0.25em 0.5em;
+}
+
+/* --- Dashboard Scroll Styles --- */
+.dashboard-view-container {
+  display: flex;
+  flex-direction: column;
+  /* Adjust height to fill the viewport minus the top navbar (56px) and main content padding */
+  height: calc(100vh - 56px - 4rem);
+}
+
+.dashboard-header {
+  flex-shrink: 0; /* Prevents this container from shrinking */
+}
+
+.dashboard-details-container {
+  flex-grow: 1; /* Allows this container to fill the remaining space */
+  overflow-y: auto; /* Adds a vertical scrollbar when content overflows */
+  padding: 0 15px 15px 15px; /* Adds some padding for better spacing */
+}
+
+/* Optional: Styles for a cleaner scrollbar in Webkit browsers (Chrome, Safari) */
+.dashboard-details-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-details-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.dashboard-details-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.dashboard-details-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+
+/* scheddesign */
+/* Main container for the view */
+.detail-view-wrapper {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f5f7;
+}
+
+/* Two-column section for schedule info */
+.info-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.info-column {
+    width: 48%;
+}
+
+.info-section p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.info-section p strong {
+    font-weight: 600;
+    display: inline-block;
+    min-width: 110px; /* Aligns the text values */
+}
+
+/* The new control bar */
+.controls-section {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.custom-select {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    margin-right: 15px;
+}
+
+.button-group {
+    margin-left: auto; /* Pushes buttons to the right */
+}
+
+.action-button {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    color: white;
+    background-color: #007bff; /* Solid blue background */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.action-button:hover {
+    background-color: #0056b3;
+}
+
+/* Student table container */
+.table-container {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.students-table thead {
+    background-color: #f8f9fa;
+}
+
+.students-table th,
+.students-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.students-table th {
+    font-weight: 600;
+    color: #555;
+}
+
+.students-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sticky-header {
+    position: sticky;
+    /* Adjust this value to the height of your main blue navigation bar */
+    top: 60px; 
+    z-index: 10;
+    /* Use the same background as your page to hide content scrolling underneath */
+    background-color: #f4f5f7;
+    padding-bottom: 1px; /* Ensures border/shadow below is visible */
+}
+
+
+/* Hover colors */
+.button-link.pending-btn:hover {
+  background-color: #ffc107; /* yellow */
+  color: white;
+}
+.button-link.approved-btn:hover {
+  background-color: #28a745; /* green */
+  color: white;
+}
+.button-link.rejected-btn:hover {
+  background-color: #dc3545; /* red */
+  color: white;
+}
+
+/* Active states */
+.button-link.pending-btn.active {
+  background-color: #ffc107;
+  color: white;
+  font-weight: bold;
+}
+.button-link.approved-btn.active {
+  background-color: #28a745;
+  color: white;
+  font-weight: bold;
+}
+.button-link.rejected-btn.active {
+  background-color: #dc3545;
+  color: white;
+  font-weight: bold;
+}
+
+
+.nav-item {
+  padding: 5px;
+}
+
+.button-link {
+  color: #495057;
+  padding: 10px 1rem;
+  border-radius: 15px;
+  border: none;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.2s, color 0.2s;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2),
+              0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+
+/* This creates a full-screen semi-transparent background */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050; /* Ensures it's on top of other content */
+}
+
+/* This is the actual alert box */
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 90%;
+  max-width: 450px; /* Adjust max-width as needed */
+}
+
+.modal-body {
+  margin: 20px 0;
+}
+
+/* Styles for the credentials text to make it look clean */
+.modal-body pre {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  text-align: left;
+  white-space: pre-wrap; /* Ensures text wraps */
+  word-wrap: break-word;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.dropdown-item:hover, 
+.dropdown-item:focus,
+.dropdown-item:active {
+  background-color: #e0e0e0; /* light gray */
+}
+
